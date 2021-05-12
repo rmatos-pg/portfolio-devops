@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/
+*.jar
+*.log
+.env
+.env.local
+.terraform/
+*.tfstate
+*.tfstate.*
+.idea/
+.vscode/
+.DS_Store
