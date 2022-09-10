@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: Order API
+  version: 1.0.0
+  description: Order service API with idempotency
+
+paths:
+  /api/orders:
+    post:
+      summary: Create order
+      operationId: createOrder
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerId, totalAmount]
+              properties:
+                customerId:
+                  type: string
+                totalAmount:
+                  type: number
+                  format: decimal
+      responses:
+        '200':
+          description: Order created
+        '400':
+          description: Bad request

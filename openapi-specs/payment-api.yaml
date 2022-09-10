@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: Payment API
+  version: 1.0.0
+  description: Payment processing with idempotency
+
+paths:
+  /api/payments:
+    post:
+      summary: Process payment
+      operationId: processPayment
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderId, customerId, amount]
+              properties:
+                orderId:
+                  type: string
+                customerId:
+                  type: string
+                amount:
+                  type: number
+      responses:
+        '200':
+          description: Payment processed
+        '400':
+          description: Bad request
