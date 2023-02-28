@@ -1,0 +1,19 @@
+name: Retry Job
+
+on:
+  workflow_dispatch:
+
+jobs:
+  retry-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Retry step
+        uses: nick-fields/retry@v2
+        with:
+          timeout_minutes: 2
+          max_attempts: 3
+          retry_wait_seconds: 10
+          command: echo "Retry demo"

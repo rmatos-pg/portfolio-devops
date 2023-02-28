@@ -1,0 +1,24 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: echo "Build step"
+        timeout-minutes: 10
+
+      - name: Deploy (dry-run)
+        run: echo "Deploy dry-run"
+        timeout-minutes: 5
